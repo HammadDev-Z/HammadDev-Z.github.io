@@ -4,287 +4,858 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammad Hammad · Full Stack Developer</title>
-<meta name="description" content="Muhammad Hammad is a full stack developer in Islamabad working with Laravel, React and Node.js.">
+<meta name="description" content="Muhammad Hammad, full stack developer in Islamabad. Laravel, React, Node.js and MongoDB. Case studies, experience and CV.">
+<meta name="theme-color" content="#0b0b0c">
 <meta property="og:title" content="Muhammad Hammad · Full Stack Developer">
-<meta property="og:description" content="Full stack developer in Islamabad working with Laravel, React and Node.js.">
+<meta property="og:description" content="Laravel, React and Node.js developer in Islamabad. Case studies, experience and CV.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hammaddev-z.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23111'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23fff'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6b2c'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='700' font-size='26' fill='%230b0b0c'%3EMH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #fbfaf8;
-    --text: #1a1a1a;
-    --muted: #6b6b6b;
-    --faint: #9a9a9a;
-    --line: #e6e4df;
-    --link: #1d4f91;
-    --btn-bg: #1a1a1a;
-    --btn-text: #ffffff;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #121212;
-      --text: #e9e9e7;
-      --muted: #a3a3a0;
-      --faint: #74746f;
-      --line: #2a2a28;
-      --link: #8db4ec;
-      --btn-bg: #e9e9e7;
-      --btn-text: #121212;
-    }
-  }
+:root{
+  --bg:#0b0b0c; --bg-2:#111113; --card:#141416; --card-2:#1a1a1d;
+  --line:#242428; --line-2:#323238;
+  --text:#ededea; --muted:#9b9b96; --faint:#6a6a66;
+  --accent:#ff6b2c; --accent-soft:rgba(255,107,44,.12);
+  --ok:#3ecf8e; --blue:#6aa8ff; --violet:#b495ff; --yellow:#f6c945;
+  --r:14px;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --serif:"Instrument Serif",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+::selection{background:var(--accent);color:#0b0b0c}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono)}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 16px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent); }
-  a:hover { text-decoration-color: var(--link); }
+/* subtle grid background in hero */
+.grid-bg{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;opacity:.35;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 75%)}
 
-  .page { max-width: 760px; margin: 0 auto; padding: 88px 24px 64px; }
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(11,11,12,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.brand .mark{width:30px;height:30px;border-radius:8px;background:var(--accent);color:#0b0b0c;display:grid;place-items:center;font-size:12px;font-weight:700;font-family:var(--mono)}
+.nav-links{display:flex;gap:30px;font-size:14px;color:var(--muted)}
+.nav-links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:500;border:1px solid var(--line-2);background:var(--card);transition:border-color .2s,background .2s,transform .2s;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-accent{background:var(--accent);border-color:var(--accent);color:#0b0b0c;font-weight:600}
+.btn-accent:hover{background:#ff7f48;border-color:#ff7f48}
 
-  /* Header */
-  .intro h1 {
-    font-family: "Newsreader", Georgia, serif;
-    font-weight: 500;
-    font-size: 44px;
-    line-height: 1.1;
-    letter-spacing: -.01em;
-  }
-  .intro .role { margin-top: 6px; color: var(--muted); font-size: 17px; }
-  .intro .bio { margin-top: 28px; font-size: 17.5px; max-width: 620px; }
-  .intro .bio + .bio { margin-top: 14px; }
+/* HERO */
+.hero{position:relative;padding:150px 0 90px}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.avail{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);position:relative}
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--ok);animation:ping 2s ease-out infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.8);opacity:0}}
+.hero h1{font-size:clamp(42px,5.6vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:600;margin:22px 0 24px}
+.hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--accent)}
+.hero .intro{font-size:18px;color:var(--muted);max-width:560px}
+.hero .intro b{color:var(--text);font-weight:500}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:10px 40px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.facts div{font-size:14px}
+.facts .label{display:block;margin-bottom:3px;font-size:11px}
 
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 30px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: var(--btn-bg); color: var(--btn-text);
-    text-decoration: none; font-weight: 500; font-size: 15px;
-    padding: 10px 16px; border-radius: 6px;
-  }
-  .btn:hover { opacity: .88; }
-  .btn svg { width: 16px; height: 16px; }
-  .actions .plain { font-size: 15px; }
+/* TERMINAL */
+.term{background:#0e0e10;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.02) inset;font-family:var(--mono);font-size:13px}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);background:#121214}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#2c2c30}
+.term-bar i:nth-child(1){background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+.term-bar span{margin-left:auto;margin-right:auto;color:var(--faint);font-size:12px;transform:translateX(-22px)}
+.term-body{height:330px;overflow-y:auto;padding:16px 18px;line-height:1.7;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;cursor:text}
+.term-body .ln{white-space:pre-wrap;word-break:break-word}
+.p{color:var(--ok)}.c-acc{color:var(--accent)}.c-mut{color:var(--faint)}.c-blue{color:var(--blue)}.c-vio{color:var(--violet)}.c-yel{color:var(--yellow)}
+.term-input{display:flex;gap:8px;align-items:center}
+.term-input input{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;caret-color:var(--accent);min-width:0}
+.term-hint{padding:9px 18px;border-top:1px solid var(--line);color:var(--faint);font-size:11.5px;display:flex;gap:6px;flex-wrap:wrap}
+.term-hint button{background:var(--card-2);border:1px solid var(--line);border-radius:5px;padding:1px 7px;color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:11.5px}
+.term-hint button:hover{color:var(--text);border-color:var(--line-2)}
 
-  /* Sections */
-  section { margin-top: 72px; }
-  h2 {
-    font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-    color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 8px;
-  }
+/* STACK STRIP */
+.stack-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2);overflow:hidden;position:relative}
+.stack-strip::before,.stack-strip::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
+.stack-strip::before{left:0;background:linear-gradient(90deg,var(--bg-2),transparent)}
+.stack-strip::after{right:0;background:linear-gradient(-90deg,var(--bg-2),transparent)}
+.marquee{display:flex;width:max-content;animation:scroll 40s linear infinite}
+.stack-strip:hover .marquee{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.tech{display:flex;align-items:center;gap:10px;padding:22px 30px;color:var(--muted);font-size:15px;white-space:nowrap}
+.tech .ico{width:20px;height:20px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.tech:hover{color:var(--text)}
 
-  .entry {
-    display: grid; grid-template-columns: 150px 1fr; gap: 4px 28px;
-    padding: 20px 0; border-bottom: 1px solid var(--line);
-  }
-  .entry:last-child { border-bottom: 0; }
-  .when { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; color: var(--faint); padding-top: 3px; }
-  .entry h3 { font-size: 16.5px; font-weight: 600; line-height: 1.4; }
-  .entry h3 .at { font-weight: 400; color: var(--muted); }
-  .entry p { color: var(--muted); margin-top: 4px; }
-  .entry ul { color: var(--muted); margin: 6px 0 0 18px; }
-  .entry li { margin: 3px 0; }
-  .stack { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12.5px; color: var(--faint); margin-top: 8px; }
-  .entry .links { margin-top: 8px; font-size: 14.5px; display: flex; gap: 18px; flex-wrap: wrap; }
+/* SECTIONS */
+section{padding:120px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(34px,4vw,52px);letter-spacing:-.03em;line-height:1.05;font-weight:600}
+.sec-head h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--muted)}
+.sec-head p{color:var(--muted);max-width:400px}
 
-  .skills { display: grid; grid-template-columns: 150px 1fr; gap: 10px 28px; padding-top: 16px; }
-  .skills dt { color: var(--faint); font-size: 14.5px; padding-top: 1px; }
-  .skills dd { color: var(--text); }
+/* WORK */
+.work{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .3s;cursor:pointer;text-align:left}
+.proj:hover{border-color:var(--line-2);transform:translateY(-4px)}
+.proj:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.proj.wide{grid-column:span 2;flex-direction:row}
+.proj.wide .shot{flex:1.15;border-bottom:0;border-left:1px solid var(--line);order:2;min-height:380px}
+.proj.wide .info{flex:1;justify-content:center;padding:44px}
+.shot{position:relative;background:var(--bg-2);border-bottom:1px solid var(--line);min-height:270px;display:grid;place-items:center;padding:28px;overflow:hidden}
+.shot::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 120%,var(--glow,rgba(255,107,44,.16)),transparent 65%)}
+.info{padding:28px 28px 30px;display:flex;flex-direction:column;gap:12px;flex:1}
+.info .meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.info h3{font-size:24px;letter-spacing:-.02em;font-weight:600;line-height:1.2}
+.proj.wide .info h3{font-size:32px}
+.info p{color:var(--muted);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:11.5px;padding:4px 9px;border-radius:6px;background:var(--card-2);border:1px solid var(--line);color:var(--muted)}
+.more{margin-top:auto;padding-top:6px;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px;color:var(--text)}
+.more svg{width:15px;height:15px;transition:transform .2s}
+.proj:hover .more svg{transform:translateX(4px)}
+.more-row{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--muted);font-size:14px}
 
-  .contact { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--line); }
-  .contact p { font-size: 17.5px; max-width: 600px; }
-  .contact .actions { margin-top: 20px; }
+/* mock UIs inside .shot */
+.ui{position:relative;width:100%;max-width:440px;background:#0f0f11;border:1px solid var(--line-2);border-radius:12px;box-shadow:0 24px 60px -20px rgba(0,0,0,.8);font-size:11px;overflow:hidden}
+.ui-bar{display:flex;gap:6px;padding:9px 11px;border-bottom:1px solid var(--line)}
+.ui-bar i{width:7px;height:7px;border-radius:50%;background:#2c2c30}
+/* cert */
+.cert{display:grid;grid-template-columns:1fr;gap:14px;padding:18px}
+.cert-doc{border:1px solid var(--line-2);border-radius:8px;padding:16px;background:linear-gradient(180deg,#151517,#111113)}
+.cert-doc .t{font-family:var(--serif);font-size:20px;color:var(--text)}
+.bar{height:6px;border-radius:3px;background:#232327;margin-top:8px}
+.verified{display:flex;align-items:center;gap:10px;border:1px solid rgba(62,207,142,.35);background:rgba(62,207,142,.08);border-radius:8px;padding:10px 12px;color:var(--ok);font-weight:500}
+.verified svg{width:16px;height:16px}
+.hash{font-family:var(--mono);color:var(--faint);font-size:10.5px;margin-left:auto}
+.flow{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--muted);flex-wrap:wrap}
+.flow span{border:1px solid var(--line-2);border-radius:5px;padding:3px 7px;background:#141416}
+.flow b{color:var(--faint);font-weight:400}
+/* dashboard */
+.dash{display:grid;grid-template-columns:96px 1fr;min-height:190px}
+.dash aside{border-right:1px solid var(--line);padding:10px 8px;display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+.dash aside div{padding:5px 7px;border-radius:5px}
+.dash aside .on{background:var(--accent-soft);color:var(--accent)}
+.dash main{padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kpis div{border:1px solid var(--line);border-radius:6px;padding:7px}
+.kpis .bar{margin-top:6px}
+.rows div{display:grid;grid-template-columns:1.4fr 1fr .7fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.tag-ok{color:var(--ok)}.tag-wait{color:var(--yellow)}
+/* calendar */
+.cal{padding:12px}
+.cal-head,.cal-row{display:grid;grid-template-columns:34px repeat(5,1fr);gap:4px}
+.cal-head div{color:var(--faint);text-align:center;font-family:var(--mono);font-size:9.5px;padding-bottom:4px}
+.cal-row{height:28px}
+.cal-row .h{color:var(--faint);font-family:var(--mono);font-size:9.5px}
+.cal-row div:not(.h){border-top:1px dashed #222226}
+.ev{border-radius:5px;padding:3px 5px;font-size:9.5px;line-height:1.2;overflow:hidden;border-left:2px solid}
+.ev.a{background:rgba(106,168,255,.12);border-color:var(--blue);color:#bcd6ff}
+.ev.b{background:rgba(255,107,44,.12);border-color:var(--accent);color:#ffc4a8}
+.ev.c{background:rgba(180,149,255,.12);border-color:var(--violet);color:#dccfff}
+/* nodes */
+.nodes{position:relative;width:100%;max-width:460px;height:210px}
+.nodes svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;display:flex;align-items:center;gap:8px;background:#111113;border:1px solid var(--line-2);border-radius:10px;padding:9px 12px;font-size:12px;box-shadow:0 10px 30px -10px rgba(0,0,0,.8)}
+.node i{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#0b0b0c}
+/* quiz */
+.quiz{padding:16px;display:flex;flex-direction:column;gap:8px}
+.q{color:var(--text);font-size:12.5px;margin-bottom:4px}
+.opt{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:6px;padding:7px 9px;color:var(--muted)}
+.opt i{width:12px;height:12px;border-radius:50%;border:1px solid var(--line-2)}
+.opt.right{border-color:rgba(62,207,142,.45);color:var(--ok)}
+.opt.right i{background:var(--ok);border-color:var(--ok)}
+.score{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--mono);font-size:10.5px;color:var(--faint)}
+.score b{color:var(--ok);font-weight:500}
+/* pipeline */
+.pipe{padding:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.col{display:flex;flex-direction:column;gap:6px}
+.col>span{font-family:var(--mono);font-size:9.5px;color:var(--faint);padding-bottom:2px}
+.tk{border:1px solid var(--line);background:#141416;border-radius:6px;padding:7px;font-size:10px;color:var(--muted)}
+.tk .bar{height:4px;margin-top:5px}
 
-  footer { margin-top: 64px; font-size: 13.5px; color: var(--faint); }
+/* EXPERIENCE */
+.exp{border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:220px 1fr 160px;gap:32px;padding:38px 0;border-bottom:1px solid var(--line)}
+.job .co{font-weight:600;font-size:17px}
+.job .co small{display:block;color:var(--faint);font-weight:400;font-size:13.5px;margin-top:2px}
+.job h3{font-size:21px;letter-spacing:-.015em;font-weight:600;margin-bottom:10px}
+.job ul{list-style:none;color:var(--muted);display:flex;flex-direction:column;gap:7px}
+.job li{padding-left:20px;position:relative}
+.job li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:1px;background:var(--accent)}
+.job .when{font-family:var(--mono);font-size:13px;color:var(--faint);text-align:right}
+.now{display:inline-block;margin-left:8px;font-family:var(--mono);font-size:10.5px;padding:2px 7px;border-radius:5px;color:var(--ok);background:rgba(62,207,142,.1);vertical-align:3px}
 
-  @media (max-width: 640px) {
-    .page { padding: 56px 16px 48px; }
-    .intro h1 { font-size: 36px; }
-    .intro .bio { font-size: 16.5px; }
-    .entry, .skills { grid-template-columns: 1fr; }
-    .entry { gap: 2px; }
-    .skills dd { margin-bottom: 10px; }
-    .skills { gap: 0; }
-    section { margin-top: 56px; }
-  }
+/* WHAT I DO */
+.does{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.do{padding:34px 30px;border-right:1px solid var(--line);background:var(--card)}
+.do:last-child{border-right:0}
+.do .n{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.do h3{font-size:21px;margin:18px 0 10px;letter-spacing:-.015em;font-weight:600}
+.do p{color:var(--muted);font-size:15px}
+.do .chips{margin-top:20px}
+
+/* EDUCATION strip */
+.edu{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;padding:26px 30px;background:var(--card)}
+.edu h3{font-size:19px;font-weight:600}
+.edu p{color:var(--muted);font-size:15px}
+.edu .gpa{font-family:var(--mono);color:var(--muted);font-size:14px}
+.edu .gpa b{color:var(--text);font-size:22px;font-weight:500;margin-right:6px}
+
+/* CONTACT */
+.contact{padding:140px 0 120px;text-align:center;position:relative;overflow:hidden}
+.contact .label{margin-bottom:22px;display:block}
+.contact h2{font-size:clamp(44px,7vw,96px);letter-spacing:-.04em;line-height:1;font-weight:600}
+.contact h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent)}
+.contact p{color:var(--muted);font-size:18px;max-width:520px;margin:24px auto 0}
+.mail{display:inline-flex;align-items:center;gap:14px;margin-top:40px;padding:14px 14px 14px 24px;border:1px solid var(--line-2);border-radius:14px;background:var(--card);font-family:var(--mono);font-size:clamp(14px,2.2vw,19px)}
+.mail a:hover{color:var(--accent)}
+.copy{background:var(--card-2);border:1px solid var(--line-2);border-radius:9px;padding:8px 12px;font-family:var(--mono);font-size:12.5px;cursor:pointer;color:var(--muted);min-width:76px}
+.copy:hover{color:var(--text)}
+.contact .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--faint);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a:hover{color:var(--text)}
+
+/* DIALOG (case study) */
+dialog{margin:auto;width:min(820px,calc(100% - 32px));max-height:calc(100vh - 48px);background:var(--bg-2);color:var(--text);border:1px solid var(--line-2);border-radius:20px;padding:0;box-shadow:0 40px 120px rgba(0,0,0,.8)}
+dialog::backdrop{background:rgba(5,5,6,.75);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.cs-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:18px 26px;border-bottom:1px solid var(--line);background:rgba(17,17,19,.92);backdrop-filter:blur(8px);z-index:1}
+.x{width:36px;height:36px;border-radius:9px;border:1px solid var(--line-2);background:var(--card);cursor:pointer;display:grid;place-items:center}
+.x:hover{border-color:var(--muted)}
+.cs{padding:34px 36px 40px}
+.cs h3{font-size:36px;letter-spacing:-.03em;line-height:1.1;font-weight:600}
+.cs .sub{color:var(--muted);margin-top:10px;font-size:17px}
+.cs-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0 8px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cs-meta div{font-size:14px}
+.cs-meta .label{display:block;font-size:11px;margin-bottom:4px}
+.cs h4{font-size:13px;font-family:var(--mono);color:var(--accent);font-weight:500;letter-spacing:.04em;text-transform:uppercase;margin:28px 0 10px}
+.cs p{color:#c9c9c4}
+.cs ul{list-style:none;display:flex;flex-direction:column;gap:8px;color:#c9c9c4}
+.cs li{padding-left:22px;position:relative}
+.cs li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:2px;border:1px solid var(--accent)}
+.arch{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-family:var(--mono);font-size:12.5px}
+.arch span{border:1px solid var(--line-2);background:var(--card);border-radius:8px;padding:8px 12px}
+.arch b{color:var(--faint);font-weight:400}
+.cs-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr}
+  .term-body{height:280px}
+  .job{grid-template-columns:1fr;gap:10px}
+  .job .when{text-align:left;order:-1}
+  .does{grid-template-columns:1fr}
+  .do{border-right:0;border-bottom:1px solid var(--line)}
+  .do:last-child{border-bottom:0}
+  .proj.wide{flex-direction:column}
+  .proj.wide .shot{order:0;border-left:0;border-bottom:1px solid var(--line);min-height:300px}
+  .proj.wide .info{padding:28px}
+  .proj.wide .info h3{font-size:26px}
+}
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  .nav-links{display:none}
+  .brand-name{white-space:nowrap;font-size:15px}
+  .hash{display:none}
+  .hero{padding:118px 0 64px}
+  .hero .intro{font-size:16.5px}
+  .facts{grid-template-columns:1fr 1fr;gap:16px 24px}
+  section{padding:84px 0}
+  .work{grid-template-columns:1fr}
+  .proj.wide{grid-column:auto}
+  .shot{min-height:230px;padding:18px}
+  .cs{padding:26px 20px 30px}
+  .cs h3{font-size:28px}
+  .cs-meta{grid-template-columns:1fr 1fr}
+  .cs-head{padding:14px 20px}
+  .mail{flex-direction:column;gap:10px;padding:16px}
+  .contact{padding:100px 0 90px}
+  .stack-strip::before,.stack-strip::after{width:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .marquee{animation:none}
+  .pulse::after{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+  .proj,.proj:hover{transform:none}
+}
 </style>
 </head>
 <body>
-<main class="page">
 
-  <header class="intro">
-    <h1>Muhammad Hammad</h1>
-    <p class="role">Full Stack Developer · Islamabad, Pakistan</p>
-    <p class="bio">I build web applications end to end: the database, the API and the interface on top. Most of my work is in Laravel and PHP on the backend and React on the frontend, with Node.js and MongoDB when the project calls for it.</p>
-    <p class="bio">Right now I'm a PHP/Laravel developer at Vortex Solutions. Before that I interned at Code Squad building React and Node.js apps, and freelanced on web and n8n automation projects.</p>
-    <div class="actions">
-      <a class="btn" href="Muhammad_Hammad_Resume.pdf" download>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-        Download CV
-      </a>
-      <a class="plain" href="mailto:hmddevx@gmail.com">hmddevx@gmail.com</a>
-      <a class="plain" href="https://github.com/HammadDev-Z" target="_blank" rel="noopener">GitHub</a>
-      <a class="plain" href="https://www.linkedin.com/in/muhammad-hammad-webdev" target="_blank" rel="noopener">LinkedIn</a>
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand"><span class="mark">MH</span><span class="brand-name">Muhammad Hammad</span></a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
     </div>
-  </header>
+    <a class="btn btn-accent" href="Muhammad_Hammad_Resume.pdf" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      Download CV
+    </a>
+  </div>
+</nav>
 
-  <section id="experience">
-    <h2>Experience</h2>
-
-    <div class="entry">
-      <div class="when">Nov 2025 – Now</div>
-      <div>
-        <h3>PHP / Laravel Developer <span class="at">at Vortex Solutions, remote</span></h3>
-        <ul>
-          <li>Develop and maintain a dynamic web application in core PHP.</li>
-          <li>Build and consume RESTful APIs for the frontend and third-party integrations.</li>
-          <li>Design, optimize and manage the backend databases.</li>
-        </ul>
+<header class="hero" id="top">
+  <div class="grid-bg"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="avail"><span class="pulse"></span>Available for full-time roles · Islamabad, PK</div>
+      <h1>Full stack developer who ships web apps <em>end to end.</em></h1>
+      <p class="intro">I'm <b>Muhammad Hammad</b>. I design the database, build the API and craft the interface on top, mostly with <b>Laravel</b> and <b>React</b>, plus <b>Node.js</b> and <b>MongoDB</b> when the project calls for it. I also automate business workflows with n8n.</p>
+      <div class="ctas">
+        <a class="btn btn-accent" href="#work">
+          View my work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+        </a>
+        <a class="btn" href="Muhammad_Hammad_Resume.pdf" download>Download CV</a>
+        <a class="btn" href="https://github.com/HammadDev-Z" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/muhammad-hammad-webdev" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+      <div class="facts">
+        <div><span class="label">Currently</span>PHP / Laravel Developer, Vortex Solutions</div>
+        <div><span class="label">Education</span>BS Software Engineering, COMSATS '25</div>
+        <div><span class="label">Local time</span><span id="clock" class="mono">--:--</span> PKT</div>
       </div>
     </div>
 
-    <div class="entry">
-      <div class="when">Jul – Nov 2025</div>
-      <div>
-        <h3>Software Developer Intern <span class="at">at Code Squad, Lahore</span></h3>
-        <ul>
-          <li>Built and maintained full stack web applications with React.js and Node.js.</li>
-          <li>Integrated RESTful APIs between React frontends and backend services.</li>
-          <li>Took part in daily stand-ups and code reviews.</li>
-        </ul>
+    <div class="term" id="term" aria-label="Interactive terminal">
+      <div class="term-bar"><i></i><i></i><i></i><span>hammad@portfolio: ~</span></div>
+      <div class="term-body" id="termBody">
+        <div id="termOut"></div>
+        <label class="term-input"><span class="p">➜</span><span class="c-blue">~</span><input id="termIn" autocomplete="off" spellcheck="false" aria-label="Type a command"></label>
       </div>
-    </div>
-
-    <div class="entry">
-      <div class="when">Jan – Jun 2025</div>
-      <div>
-        <h3>Freelance Web Developer <span class="at">remote</span></h3>
-        <ul>
-          <li>Built responsive frontend features with HTML, CSS, JavaScript and Tailwind CSS.</li>
-          <li>Designed n8n workflows to automate client business processes and API integrations.</li>
-        </ul>
+      <div class="term-hint">try:
+        <button data-cmd="about">about</button><button data-cmd="projects">projects</button><button data-cmd="stack">stack</button><button data-cmd="contact">contact</button><button data-cmd="help">help</button>
       </div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <h2>Projects</h2>
-
-    <div class="entry">
-      <div class="when">Final year project</div>
-      <div>
-        <h3>Document Verification System</h3>
-        <p>Certificate verification on the blockchain, replacing manual, paper-based authenticity checks. Certificates are recorded through Solidity smart contracts and checked from a React frontend backed by a Node.js API.</p>
-        <div class="stack">React · Node.js · MongoDB · Solidity</div>
-        <div class="links">
-          <a href="https://github.com/HammadDev-Z/fyp-front-end" target="_blank" rel="noopener">Frontend source</a>
-          <a href="https://github.com/HammadDev-Z/Fyp-document-verification-Backend-" target="_blank" rel="noopener">Backend source</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="entry">
-      <div class="when">Laravel</div>
-      <div>
-        <h3>TravelCMS Pro</h3>
-        <p>Travel management system covering five booking types (hotels, flights, vehicles, tours and holiday packages) from a single admin dashboard.</p>
-        <div class="stack">Laravel · PHP · MySQL</div>
-      </div>
-    </div>
-
-    <div class="entry">
-      <div class="when">Laravel</div>
-      <div>
-        <h3>Booking Pilot</h3>
-        <p>Appointment platform for businesses with several branches. Manages staff, schedules, customers, memberships and payments in one admin system.</p>
-        <div class="stack">Laravel · PHP · MySQL</div>
-      </div>
-    </div>
-
-    <div class="entry">
-      <div class="when">Automation</div>
-      <div>
-        <h3>n8n Workflow Automations</h3>
-        <p>Two business workflows: creating CRM jobs from Telegram messages, and sending scheduled Salesforce emails. A small Node.js backend turns the workflows on and off.</p>
-        <div class="stack">n8n · Node.js · JavaScript · Salesforce</div>
-      </div>
-    </div>
-
-    <div class="entry">
-      <div class="when">Laravel</div>
-      <div>
-        <h3>FYP Process Management System</h3>
-        <p>Supervisor selection and project tracking for final year projects, used by the department for a full project cycle.</p>
-        <div class="stack">Laravel · JavaScript · SQL</div>
-      </div>
-    </div>
-
-    <div class="entry">
-      <div class="when">Laravel</div>
-      <div>
-        <h3>Exam Management System</h3>
-        <p>Online exams with automatic quiz grading, so teachers no longer check results by hand.</p>
-        <div class="stack">Laravel · PHP · MySQL</div>
-      </div>
-    </div>
-
-    <div class="entry">
-      <div class="when">Laravel</div>
-      <div>
-        <h3>School Fee Collection &amp; Invoicing</h3>
-        <p>Fee collection and invoice management for a school.</p>
-        <div class="stack">Laravel · Blade · PHP</div>
-        <div class="links">
-          <a href="https://github.com/HammadDev-Z/School-Fee-Collection-Invoice-Management-System" target="_blank" rel="noopener">Source</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills">
-    <h2>Skills</h2>
-    <dl class="skills">
-      <dt>Backend</dt><dd>PHP, Laravel, Node.js, RESTful APIs, MVC</dd>
-      <dt>Frontend</dt><dd>React, Next.js, JavaScript, HTML, CSS, Tailwind CSS</dd>
-      <dt>Databases</dt><dd>MySQL, MongoDB</dd>
-      <dt>Tools</dt><dd>Git, GitHub, Docker, Postman</dd>
-      <dt>Automation</dt><dd>n8n, API integrations, agentic AI</dd>
-      <dt>Languages</dt><dd>English (fluent), Urdu (native)</dd>
-    </dl>
-  </section>
-
-  <section id="education">
-    <h2>Education</h2>
-    <div class="entry">
-      <div class="when">Class of 2025</div>
-      <div>
-        <h3>BS Software Engineering <span class="at">at COMSATS University Islamabad, Attock</span></h3>
-        <p>Graduated July 2025, CGPA 3.12.</p>
-      </div>
-    </div>
-  </section>
-
-  <div class="contact">
-    <p>I'm looking for full-time full stack roles. The best way to reach me is by email at <a href="mailto:hmddevx@gmail.com">hmddevx@gmail.com</a>.</p>
-    <div class="actions">
-      <a class="btn" href="Muhammad_Hammad_Resume.pdf" download>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-        Download CV
-      </a>
-      <a class="plain" href="https://www.linkedin.com/in/muhammad-hammad-webdev" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="plain" href="https://github.com/HammadDev-Z" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
+</header>
 
-  <footer>© 2026 Muhammad Hammad</footer>
-</main>
+<div class="stack-strip" aria-label="Technologies">
+  <div class="marquee" id="marquee"></div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Selected work <em>& case studies</em></h2>
+      <p>Systems I've designed and built, from admin platforms to a blockchain verifier. Click any project for the full case study.</p>
+    </div>
+
+    <div class="work">
+
+      <button class="proj wide rv" data-cs="docverify" style="--glow:rgba(62,207,142,.16)">
+        <div class="shot">
+          <div class="ui">
+            <div class="ui-bar"><i></i><i></i><i></i></div>
+            <div class="cert">
+              <div class="cert-doc">
+                <div class="label" style="font-size:9.5px">COMSATS University · Certificate</div>
+                <div class="t">Bachelor of Science</div>
+                <div class="bar" style="width:78%"></div><div class="bar" style="width:56%"></div><div class="bar" style="width:64%"></div>
+              </div>
+              <div class="verified">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                Authentic · record found on-chain
+                <span class="hash">0x8f3a…c21e</span>
+              </div>
+              <div class="flow"><span>Upload</span><b>→</b><span>Hash</span><b>→</b><span>Smart contract</span><b>→</b><span style="color:var(--ok)">Verified</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="info">
+          <div class="meta"><span class="label">Final year project · Blockchain</span></div>
+          <h3>Document Verification System</h3>
+          <p>A blockchain-based system that lets anyone check whether an academic certificate is genuine in seconds, replacing slow, manual, paper-based authenticity checks.</p>
+          <div class="chips"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">Solidity</span></div>
+          <span class="more">Read case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </div>
+      </button>
+
+      <button class="proj rv" data-cs="travel">
+        <div class="shot">
+          <div class="ui">
+            <div class="ui-bar"><i></i><i></i><i></i></div>
+            <div class="dash">
+              <aside><div class="on">Hotels</div><div>Flights</div><div>Vehicles</div><div>Tours</div><div>Packages</div></aside>
+              <main>
+                <div class="kpis">
+                  <div><span class="c-mut">Bookings</span><div class="bar" style="width:70%;background:var(--accent)"></div></div>
+                  <div><span class="c-mut">Pending</span><div class="bar" style="width:40%;background:var(--yellow)"></div></div>
+                  <div><span class="c-mut">Confirmed</span><div class="bar" style="width:85%;background:var(--ok)"></div></div>
+                </div>
+                <div class="rows">
+                  <div><span>Hotel · 3 nights</span><span>Guest A</span><span class="tag-ok">Paid</span></div>
+                  <div><span>Hotel · 1 night</span><span>Guest B</span><span class="tag-wait">Pending</span></div>
+                  <div><span>Hotel · 5 nights</span><span>Guest C</span><span class="tag-ok">Paid</span></div>
+                </div>
+              </main>
+            </div>
+          </div>
+        </div>
+        <div class="info">
+          <div class="meta"><span class="label">Laravel · Travel platform</span></div>
+          <h3>TravelCMS Pro</h3>
+          <p>One admin dashboard that runs five kinds of travel booking: hotels, flights, vehicles, tours and holiday packages.</p>
+          <div class="chips"><span class="chip">Laravel</span><span class="chip">PHP</span><span class="chip">MySQL</span></div>
+          <span class="more">Read case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </div>
+      </button>
+
+      <button class="proj rv" data-cs="booking" style="--glow:rgba(106,168,255,.16)">
+        <div class="shot">
+          <div class="ui">
+            <div class="ui-bar"><i></i><i></i><i></i></div>
+            <div class="cal">
+              <div class="cal-head"><div></div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div></div>
+              <div class="cal-row"><div class="h">09:00</div><div class="ev a">Staff 1 · Client</div><div></div><div class="ev b">Branch 2</div><div></div><div class="ev c">Member</div></div>
+              <div class="cal-row"><div class="h">10:00</div><div></div><div class="ev c">Member</div><div></div><div class="ev a">Staff 3</div><div></div></div>
+              <div class="cal-row"><div class="h">11:00</div><div class="ev b">Branch 1</div><div></div><div class="ev a">Staff 2</div><div></div><div class="ev b">Branch 3</div></div>
+              <div class="cal-row"><div class="h">12:00</div><div></div><div class="ev a">Staff 1</div><div></div><div class="ev c">Member</div><div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="info">
+          <div class="meta"><span class="label">Laravel · Multi-business SaaS</span></div>
+          <h3>Booking Pilot</h3>
+          <p>An appointment platform for businesses with several branches: staff, schedules, customers, memberships and payments in one admin system.</p>
+          <div class="chips"><span class="chip">Laravel</span><span class="chip">PHP</span><span class="chip">MySQL</span></div>
+          <span class="more">Read case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </div>
+      </button>
+
+      <button class="proj rv" data-cs="n8n" style="--glow:rgba(180,149,255,.16)">
+        <div class="shot">
+          <div class="nodes">
+            <svg viewBox="0 0 460 210" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M120 52 C 170 52, 170 105, 205 105" stroke="#3a3a40" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
+              <path d="M120 160 C 170 160, 170 105, 205 105" stroke="#3a3a40" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
+              <path d="M290 105 C 320 105, 320 52, 345 52" stroke="#3a3a40" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
+              <path d="M290 105 C 320 105, 320 160, 345 160" stroke="#3a3a40" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
+            </svg>
+            <div class="node" style="left:0;top:32px"><i style="background:#2aabee">T</i>Telegram</div>
+            <div class="node" style="left:0;top:140px"><i style="background:var(--yellow)">⏱</i>Schedule</div>
+            <div class="node" style="left:43%;top:84px;transform:translateX(-50%);border-color:var(--violet)"><i style="background:var(--violet)">n8n</i>Workflow</div>
+            <div class="node" style="right:0;top:32px"><i style="background:var(--ok)">C</i>CRM job</div>
+            <div class="node" style="right:0;top:140px"><i style="background:var(--blue)">S</i>Salesforce</div>
+          </div>
+        </div>
+        <div class="info">
+          <div class="meta"><span class="label">Automation · Node.js</span></div>
+          <h3>n8n Workflow Automations</h3>
+          <p>Telegram-to-CRM job creation and scheduled Salesforce emails, with a Node.js backend to switch workflows on and off.</p>
+          <div class="chips"><span class="chip">n8n</span><span class="chip">Node.js</span><span class="chip">JavaScript</span><span class="chip">Salesforce</span></div>
+          <span class="more">Read case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </div>
+      </button>
+
+      <button class="proj rv" data-cs="exam" style="--glow:rgba(62,207,142,.14)">
+        <div class="shot">
+          <div class="ui" style="max-width:360px">
+            <div class="ui-bar"><i></i><i></i><i></i></div>
+            <div class="quiz">
+              <div class="q">Q4. Which HTTP method is idempotent?</div>
+              <div class="opt"><i></i>POST</div>
+              <div class="opt right"><i></i>PUT</div>
+              <div class="opt"><i></i>PATCH</div>
+              <div class="score"><span>Auto-graded on submit</span><b>Result ready ✓</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="info">
+          <div class="meta"><span class="label">Laravel · EdTech</span></div>
+          <h3>Exam Management System</h3>
+          <p>Online exams with automatic quiz grading, so teachers no longer check results by hand.</p>
+          <div class="chips"><span class="chip">Laravel</span><span class="chip">PHP</span><span class="chip">MySQL</span></div>
+          <span class="more">Read case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </div>
+      </button>
+
+      <button class="proj rv" data-cs="fyp" style="--glow:rgba(246,201,69,.13)">
+        <div class="shot">
+          <div class="ui">
+            <div class="ui-bar"><i></i><i></i><i></i></div>
+            <div class="pipe">
+              <div class="col"><span>PROPOSAL</span><div class="tk">Group 07<div class="bar" style="width:30%"></div></div><div class="tk">Group 12<div class="bar" style="width:20%"></div></div></div>
+              <div class="col"><span>SUPERVISOR</span><div class="tk">Group 03<div class="bar" style="width:50%;background:var(--yellow)"></div></div></div>
+              <div class="col"><span>IN PROGRESS</span><div class="tk">Group 01<div class="bar" style="width:70%;background:var(--blue)"></div></div><div class="tk">Group 09<div class="bar" style="width:60%;background:var(--blue)"></div></div></div>
+              <div class="col"><span>EVALUATION</span><div class="tk">Group 05<div class="bar" style="width:95%;background:var(--ok)"></div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="info">
+          <div class="meta"><span class="label">Laravel · University</span></div>
+          <h3>FYP Process Management</h3>
+          <p>Supervisor selection and project tracking for final year projects, used across the department's project cycle.</p>
+          <div class="chips"><span class="chip">Laravel</span><span class="chip">JavaScript</span><span class="chip">SQL</span></div>
+          <span class="more">Read case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </div>
+      </button>
+
+    </div>
+
+    <div class="more-row rv">
+      <span>More code on GitHub:</span>
+      <a class="btn" href="https://github.com/HammadDev-Z/School-Fee-Collection-Invoice-Management-System" target="_blank" rel="noopener">School Fee &amp; Invoicing (Laravel) ↗</a>
+      <a class="btn" href="https://github.com/HammadDev-Z" target="_blank" rel="noopener">All repositories ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="experience" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Experience <em>so far</em></h2>
+      <p>About two years building production web apps across a full-time role, an internship and freelance work.</p>
+    </div>
+    <div class="exp">
+      <div class="job rv">
+        <div class="co">Vortex Solutions<small>Remote</small></div>
+        <div>
+          <h3>PHP / Laravel Developer <span class="now">CURRENT</span></h3>
+          <ul>
+            <li>Develop and maintain a dynamic, data-driven web application in core PHP.</li>
+            <li>Build and consume RESTful APIs for the frontend and third-party integrations.</li>
+            <li>Design, optimize and manage the backend databases behind the application.</li>
+          </ul>
+        </div>
+        <div class="when">Nov 2025 — Now</div>
+      </div>
+      <div class="job rv">
+        <div class="co">Code Squad<small>Johar Town, Lahore</small></div>
+        <div>
+          <h3>Software Developer Intern</h3>
+          <ul>
+            <li>Built and maintained full stack web applications with React.js and Node.js.</li>
+            <li>Integrated RESTful APIs between React frontends and backend services.</li>
+            <li>Took part in daily stand-ups and code reviews with the development team.</li>
+          </ul>
+        </div>
+        <div class="when">Jul 2025 — Nov 2025</div>
+      </div>
+      <div class="job rv">
+        <div class="co">Freelance<small>Remote</small></div>
+        <div>
+          <h3>Web Developer</h3>
+          <ul>
+            <li>Built responsive frontend features with HTML, CSS, JavaScript and Tailwind CSS.</li>
+            <li>Designed n8n workflows that automate client business processes and API integrations.</li>
+          </ul>
+        </div>
+        <div class="when">Jan 2025 — Jun 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>What I bring <em>to a team</em></h2>
+      <p>Comfortable across the whole stack, strongest where the data meets the API.</p>
+    </div>
+    <div class="does rv">
+      <div class="do">
+        <span class="n">01 / BACKEND</span>
+        <h3>APIs &amp; databases</h3>
+        <p>RESTful APIs, relational schema design and MVC applications in Laravel and core PHP, plus Node.js services.</p>
+        <div class="chips"><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">Node.js</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">REST</span></div>
+      </div>
+      <div class="do">
+        <span class="n">02 / FRONTEND</span>
+        <h3>Interfaces people use</h3>
+        <p>Responsive, component-based UIs in React and Next.js, wired to real APIs and styled with Tailwind CSS.</p>
+        <div class="chips"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">JavaScript</span><span class="chip">Tailwind</span><span class="chip">HTML/CSS</span></div>
+      </div>
+      <div class="do">
+        <span class="n">03 / AUTOMATION</span>
+        <h3>Workflows &amp; AI</h3>
+        <p>n8n workflows and third-party API integrations that take repetitive work off people's plates, plus agentic AI development.</p>
+        <div class="chips"><span class="chip">n8n</span><span class="chip">API integrations</span><span class="chip">Agentic AI</span><span class="chip">Docker</span><span class="chip">Git</span><span class="chip">Postman</span></div>
+      </div>
+    </div>
+    <div class="edu rv">
+      <div>
+        <span class="label">Education</span>
+        <h3>BS Software Engineering</h3>
+        <p>COMSATS University Islamabad, Attock Campus · Graduated July 2025</p>
+      </div>
+      <div class="gpa"><b>3.12</b>CGPA</div>
+      <div class="gpa" style="text-align:right"><span class="label" style="display:block">Languages</span>English (fluent) · Urdu (native)</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="grid-bg" style="opacity:.25"></div>
+  <div class="wrap" style="position:relative">
+    <span class="label">Contact</span>
+    <h2>Hiring a full stack<br><em>developer?</em></h2>
+    <p>I'm open to full-time roles in Islamabad or remote. Send me a message and I'll get back to you quickly.</p>
+    <div class="mail">
+      <a href="mailto:hmddevx@gmail.com">hmddevx@gmail.com</a>
+      <button class="copy" id="copyBtn" type="button">Copy</button>
+    </div>
+    <div class="ctas">
+      <a class="btn btn-accent" href="Muhammad_Hammad_Resume.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Download CV
+      </a>
+      <a class="btn" href="https://www.linkedin.com/in/muhammad-hammad-webdev" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/HammadDev-Z" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Muhammad Hammad</span>
+    <span>Designed &amp; built by hand · <a href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<dialog id="cs" aria-labelledby="csTitle">
+  <div class="cs-head">
+    <span class="label" id="csKind">Case study</span>
+    <button class="x" id="csClose" aria-label="Close case study">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="cs" id="csBody"></div>
+</dialog>
+
+<script>
+(function(){
+  /* ---------- data ---------- */
+  var CS = {
+    docverify:{
+      kind:"Final year project · Blockchain",
+      title:"Document Verification System",
+      sub:"Instant, tamper-proof verification of academic certificates using a blockchain.",
+      role:"Full stack developer", type:"Final year project", stack:"React, Node.js, MongoDB, Solidity",
+      problem:"Checking whether a certificate is genuine was a manual, paper-based process: contact the issuing institution, wait for a reply, compare documents by hand. It was slow for employers and easy to fake.",
+      built:[
+        "Smart contracts in Solidity that record each issued certificate on the blockchain, so a record can't be quietly altered afterwards.",
+        "A Node.js backend that handles certificate data, stores off-chain details in MongoDB and talks to the smart contract.",
+        "A React frontend where an institution can issue certificates and anyone can verify one against the on-chain record.",
+        "Separate frontend and backend codebases connected through a REST API."
+      ],
+      arch:["React UI","REST API (Node.js)","MongoDB","Smart contract (Solidity)"],
+      outcome:"Replaced the manual, paper-based authenticity check with a verification anyone can run themselves.",
+      links:[["Frontend source","https://github.com/HammadDev-Z/fyp-front-end"],["Backend source","https://github.com/HammadDev-Z/Fyp-document-verification-Backend-"]]
+    },
+    travel:{
+      kind:"Laravel · Travel platform",
+      title:"TravelCMS Pro",
+      sub:"A single admin system for a travel business selling five kinds of booking.",
+      role:"Full stack developer", type:"Web application", stack:"Laravel, PHP, MySQL",
+      problem:"A travel business sells very different products (hotel stays, flights, vehicle rentals, tours and holiday packages). Managing each one in a separate tool makes bookings hard to track.",
+      built:[
+        "A Laravel application covering five booking types: hotels, flights, vehicles, tours and holiday packages.",
+        "A centralized admin dashboard to manage all of them in one place.",
+        "A relational MySQL schema that models each booking type while sharing common data such as customers and booking status.",
+        "MVC structure with Laravel's routing, controllers and Eloquent models."
+      ],
+      arch:["Admin dashboard (Blade)","Laravel controllers","Eloquent models","MySQL"],
+      outcome:"All five booking types run from one dashboard instead of separate tools.",
+      links:[]
+    },
+    booking:{
+      kind:"Laravel · Multi-business SaaS",
+      title:"Booking Pilot",
+      sub:"An appointment platform built for businesses that run several branches.",
+      role:"Full stack developer", type:"Web application", stack:"Laravel, PHP, MySQL",
+      problem:"Service businesses with several branches need to coordinate staff, schedules, customers, memberships and payments. Spreadsheets and separate tools for each don't scale.",
+      built:[
+        "A multi-business platform where each business manages its own branches.",
+        "Staff and schedule management for booking appointments.",
+        "Customer records and memberships.",
+        "Payment tracking, all from one admin system."
+      ],
+      arch:["Admin panel","Laravel app","Multi-business data model","MySQL"],
+      outcome:"Branches, staff, schedules, customers, memberships and payments managed through a single admin system.",
+      links:[]
+    },
+    n8n:{
+      kind:"Automation · Node.js",
+      title:"n8n Workflow Automations",
+      sub:"Business workflows that run themselves, with a small backend to control them.",
+      role:"Automation developer", type:"Client work", stack:"n8n, Node.js, JavaScript, Salesforce",
+      problem:"Teams were doing repetitive work by hand: copying job requests from Telegram into a CRM, and sending routine emails from Salesforce on a schedule.",
+      built:[
+        "A Telegram-to-CRM workflow that creates a CRM job automatically from an incoming Telegram message.",
+        "A scheduled workflow that sends Salesforce emails on time without anyone triggering it.",
+        "A Node.js backend that manages workflow activation, so workflows can be turned on and off without opening n8n."
+      ],
+      arch:["Telegram / Schedule trigger","n8n workflow","CRM / Salesforce","Node.js control API"],
+      outcome:"Two business workflows automated end to end.",
+      links:[]
+    },
+    exam:{
+      kind:"Laravel · EdTech",
+      title:"Exam Management System",
+      sub:"Online exams with automatic grading.",
+      role:"Full stack developer", type:"Web application", stack:"Laravel, PHP, MySQL",
+      problem:"Teachers were checking quiz results by hand, which took time and was prone to mistakes.",
+      built:[
+        "An online exam platform where teachers create quizzes and students take them in the browser.",
+        "Automatic grading when a student submits, so results are ready immediately.",
+        "A MySQL schema for exams, questions, answers and results."
+      ],
+      arch:["Student / teacher UI","Laravel app","Grading logic","MySQL"],
+      outcome:"Removed manual result-checking for teachers.",
+      links:[]
+    },
+    fyp:{
+      kind:"Laravel · University",
+      title:"FYP Process Management System",
+      sub:"Supervisor selection and project tracking for final year projects.",
+      role:"Full stack developer", type:"Department system", stack:"Laravel, JavaScript, SQL",
+      problem:"Matching final year students with supervisors and tracking each project's progress was handled informally, which made the cycle hard to follow.",
+      built:[
+        "A Laravel system for students to select supervisors.",
+        "Project tracking across the stages of the final year project cycle.",
+        "Interactive pages with JavaScript on top of a SQL database."
+      ],
+      arch:["Student & supervisor UI","Laravel app","SQL database"],
+      outcome:"Used across the department's final year project cycle.",
+      links:[]
+    }
+  };
+
+  /* ---------- nav ---------- */
+  var nav=document.getElementById('nav');
+  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>10)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* ---------- clock (Islamabad) ---------- */
+  var clock=document.getElementById('clock');
+  function tick(){try{clock.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit'})}catch(e){}}
+  tick();setInterval(tick,15000);
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  /* ---------- tech marquee ---------- */
+  var techs=[["Laravel","laravel"],["PHP","php"],["React","react"],["Node.js","nodedotjs"],["MongoDB","mongodb"],["MySQL","mysql"],["JavaScript","javascript"],["Next.js","nextdotjs"],["Tailwind CSS","tailwindcss"],["Docker","docker"],["Git","git"],["Postman","postman"],["Solidity","solidity"],["n8n",null]];
+  var html=techs.map(function(t){
+    var ico=t[1]?'<span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/'+t[1]+'.svg)"></span>':'<span class="mono" style="font-size:12px;border:1px solid currentColor;border-radius:4px;padding:0 4px">n8n</span>';
+    return '<div class="tech">'+ico+t[0]+'</div>';
+  }).join('');
+  document.getElementById('marquee').innerHTML=html+html;
+
+  /* ---------- reveal ---------- */
+  var rvs=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    rvs.forEach(function(el){io.observe(el)});
+  } else rvs.forEach(function(el){el.classList.add('in')});
+
+  /* ---------- case study dialog ---------- */
+  var dlg=document.getElementById('cs'),body=document.getElementById('csBody'),kind=document.getElementById('csKind');
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function openCS(id){
+    var d=CS[id];if(!d)return;
+    kind.textContent=d.kind;
+    var h='<h3 id="csTitle">'+esc(d.title)+'</h3><p class="sub">'+esc(d.sub)+'</p>'+
+      '<div class="cs-meta"><div><span class="label">Role</span>'+esc(d.role)+'</div><div><span class="label">Type</span>'+esc(d.type)+'</div><div><span class="label">Stack</span>'+esc(d.stack)+'</div></div>'+
+      '<h4>The problem</h4><p>'+esc(d.problem)+'</p>'+
+      '<h4>What I built</h4><ul>'+d.built.map(function(b){return '<li>'+esc(b)+'</li>'}).join('')+'</ul>'+
+      '<h4>How it fits together</h4><div class="arch">'+d.arch.map(function(a){return '<span>'+esc(a)+'</span>'}).join('<b>→</b>')+'</div>'+
+      '<h4>Outcome</h4><p>'+esc(d.outcome)+'</p>';
+    if(d.links.length){h+='<div class="cs-links">'+d.links.map(function(l){return '<a class="btn" href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>'}).join('')+'</div>'}
+    body.innerHTML=h;
+    if(dlg.showModal){dlg.showModal()}else{dlg.setAttribute('open','')}
+    body.parentElement.scrollTop=0;
+  }
+  document.querySelectorAll('[data-cs]').forEach(function(el){el.addEventListener('click',function(){openCS(el.getAttribute('data-cs'))})});
+  document.getElementById('csClose').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+
+  /* ---------- copy email ---------- */
+  var cb=document.getElementById('copyBtn');
+  cb.addEventListener('click',function(){
+    var done=function(){cb.textContent='Copied ✓';setTimeout(function(){cb.textContent='Copy'},1800)};
+    if(navigator.clipboard){navigator.clipboard.writeText('hmddevx@gmail.com').then(done,function(){location.href='mailto:hmddevx@gmail.com'})}
+    else location.href='mailto:hmddevx@gmail.com';
+  });
+
+  /* ---------- terminal ---------- */
+  var out=document.getElementById('termOut'),inp=document.getElementById('termIn'),tb=document.getElementById('termBody');
+  var hist=[],hi=0;
+  function line(s,cls){var d=document.createElement('div');d.className='ln'+(cls?' '+cls:'');d.innerHTML=s;out.appendChild(d);tb.scrollTop=tb.scrollHeight}
+  function prompt(c){line('<span class="p">➜</span> <span class="c-blue">~</span> '+esc(c))}
+  var cmds={
+    help:function(){line('<span class="c-mut">Available commands:</span>\n  <span class="c-acc">about</span>       who I am\n  <span class="c-acc">projects</span>    things I\'ve built\n  <span class="c-acc">experience</span>  where I\'ve worked\n  <span class="c-acc">stack</span>       tech I use\n  <span class="c-acc">contact</span>     how to reach me\n  <span class="c-acc">cv</span>          download my CV\n  <span class="c-acc">github</span> / <span class="c-acc">linkedin</span>\n  <span class="c-acc">clear</span>       clear the screen')},
+    about:function(){line('Muhammad Hammad, full stack developer in Islamabad.\nBS Software Engineering, COMSATS (2025).\nCurrently PHP/Laravel developer at <span class="c-yel">Vortex Solutions</span>.\nI build the database, the API and the UI.')},
+    whoami:function(){cmds.about()},
+    projects:function(){line('<span class="c-acc">docverify   </span>  Blockchain certificate verification\n<span class="c-acc">travelcms   </span>  5-in-1 travel booking admin\n<span class="c-acc">bookingpilot</span>  Multi-branch appointment SaaS\n<span class="c-acc">automations </span>  Telegram→CRM, Salesforce emails\n<span class="c-acc">exams       </span>  Auto-graded online exams\n<span class="c-acc">fyp         </span>  FYP supervisor &amp; tracking system\n\n<span class="c-mut">Type</span> open docverify <span class="c-mut">to read a case study.</span>')},
+    experience:function(){line('<span class="c-yel">2025–now</span>  PHP/Laravel Developer · Vortex Solutions\n<span class="c-yel">2025</span>      Software Dev Intern · Code Squad (React, Node)\n<span class="c-yel">2025</span>      Freelance Web Developer · n8n, Tailwind')},
+    stack:function(){line('<span class="c-vio">backend</span>   PHP, Laravel, Node.js, REST APIs, MVC\n<span class="c-vio">frontend</span>  React, Next.js, JavaScript, Tailwind CSS\n<span class="c-vio">data</span>      MySQL, MongoDB\n<span class="c-vio">tools</span>     Git, Docker, Postman, n8n')},
+    contact:function(){line('email     <a class="c-acc" href="mailto:hmddevx@gmail.com">hmddevx@gmail.com</a>\nlinkedin  <a class="c-acc" href="https://www.linkedin.com/in/muhammad-hammad-webdev" target="_blank" rel="noopener">/in/muhammad-hammad-webdev</a>\ngithub    <a class="c-acc" href="https://github.com/HammadDev-Z" target="_blank" rel="noopener">/HammadDev-Z</a>')},
+    cv:function(){line('Downloading Muhammad_Hammad_Resume.pdf …','c-mut');var a=document.createElement('a');a.href='Muhammad_Hammad_Resume.pdf';a.download='';document.body.appendChild(a);a.click();a.remove()},
+    resume:function(){cmds.cv()},
+    github:function(){line('Opening GitHub …','c-mut');window.open('https://github.com/HammadDev-Z','_blank','noopener')},
+    linkedin:function(){line('Opening LinkedIn …','c-mut');window.open('https://www.linkedin.com/in/muhammad-hammad-webdev','_blank','noopener')},
+    clear:function(){out.innerHTML=''},
+    ls:function(){line('about.txt  projects/  experience.log  stack.json  Muhammad_Hammad_Resume.pdf')},
+    sudo:function(a){if(/hire/.test(a)){line('<span class="p">✔</span> Permission granted. Opening email …');location.href='mailto:hmddevx@gmail.com?subject=Interview%20opportunity'}else line('Nice try. Try: sudo hire-me','c-mut')}
+  };
+  var openMap={docverify:'docverify',travelcms:'travel',bookingpilot:'booking',automations:'n8n',exams:'exam',fyp:'fyp'};
+  function run(raw){
+    var c=raw.trim();prompt(c);if(!c)return;
+    hist.push(c);hi=hist.length;
+    var parts=c.split(/\s+/),name=parts[0].toLowerCase(),arg=parts.slice(1).join(' ').toLowerCase();
+    if(name==='open'||name==='cat'){var k=openMap[arg.replace(/[^a-z]/g,'')];if(k){line('Opening case study …','c-mut');openCS(k)}else line('Unknown project. Try: open docverify','c-mut');return}
+    if(cmds[name])cmds[name](arg);else line('command not found: '+esc(name)+'. Type <span class="c-acc">help</span>.','c-mut');
+  }
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){run(inp.value);inp.value=''}
+    else if(e.key==='ArrowUp'){if(hi>0){hi--;inp.value=hist[hi]}e.preventDefault()}
+    else if(e.key==='ArrowDown'){if(hi<hist.length-1){hi++;inp.value=hist[hi]}else{hi=hist.length;inp.value=''}e.preventDefault()}
+  });
+  document.querySelectorAll('[data-cmd]').forEach(function(b){b.addEventListener('click',function(){run(b.getAttribute('data-cmd'))})});
+  tb.addEventListener('click',function(e){if(e.target.tagName!=='A')inp.focus({preventScroll:true})});
+
+  /* intro: type a command on load */
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  line('<span class="c-mut">Last login: '+new Date().toDateString()+' on ttys001</span>');
+  var demo='whoami',i=0;
+  function typeDemo(){
+    if(reduce){run(demo);after();return}
+    if(i<=demo.length){inp.value=demo.slice(0,i++);setTimeout(typeDemo,90)}
+    else setTimeout(function(){inp.value='';run(demo);after()},250);
+  }
+  function after(){line('\n<span class="c-mut">Type</span> <span class="c-acc">help</span> <span class="c-mut">to see what else you can ask, or try</span> <span class="c-acc">sudo hire-me</span>')}
+  setTimeout(typeDemo,700);
+})();
+</script>
 </body>
 </html>
